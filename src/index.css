@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌞 LIGHT MODE */
+:root {
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+
+  --foreground: #0f172a;
+  --muted: #64748b;
+
+  --primary: #2563eb;
+  --primarySoft: #dbeafe;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  /* RGB channel triplets so Tailwind's bg-x/10 style opacity modifiers work
+     against these custom-property-driven colors (see tailwind.config.js). */
+  --background-rgb: 248 250 252;
+  --surface-rgb: 255 255 255;
+  --border-rgb: 229 231 235;
+  --foreground-rgb: 15 23 42;
+  --muted-rgb: 100 116 139;
+  --primary-rgb: 37 99 235;
+  --primary-soft-rgb: 219 234 254;
+  --success-rgb: 22 163 74;
+  --warning-rgb: 217 119 6;
+  --danger-rgb: 220 38 38;
+}
+
+/* 🌙 DARK MODE */
+.dark {
+  --background: #020617;     /* deep navy */
+  --surface: #0f172a;        /* panels */
+  --border: #1e293b;
+
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+
+  --primary: #3b82f6;
+  --primarySoft: #1e3a8a;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --background-rgb: 2 6 23;
+  --surface-rgb: 15 23 42;
+  --border-rgb: 30 41 59;
+  --foreground-rgb: 241 245 249;
+  --muted-rgb: 148 163 184;
+  --primary-rgb: 59 130 246;
+  --primary-soft-rgb: 30 58 138;
+  --success-rgb: 34 197 94;
+  --warning-rgb: 245 158 11;
+  --danger-rgb: 239 68 68;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-2xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-primary focus:ring-4 focus:ring-primary/10;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-muted/20;
+  }
+}
